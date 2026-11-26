@@ -24,7 +24,8 @@
       allLinks: { privacy: "Personvern", choices: "Personvernvalg", support: "Brukerstøtte", safety: "Sikkerhet", sources: "Datakilder", openData: "Åpne data", notices: "Tredjepartsmerknader", terms: "Vilkår" },
       updated: "Sist oppdatert",
       version: "Gjelder Tind 100 versjon {version} (bygg {build}).",
-      releaseStatus: "Versjon 1.18 er under klargjøring og er ikke utgitt. Premium er heller ikke åpnet for salg.",
+      releaseVersion: "Gjelder Tind 100 versjon {version}.",
+      releaseStatus: "Tind 100 versjon 1.18.0 testes i en lukket beta via TestFlight. Premium-kjøp testes i Apples testmiljø uten at du blir belastet.",
       external: "Åpnes på et eksternt nettsted",
       contact: "Kontakt",
       country: "Norge",
@@ -42,7 +43,8 @@
       allLinks: { privacy: "Privacy", choices: "Privacy choices", support: "Support", safety: "Safety", sources: "Data sources", openData: "Open data", notices: "Third-party notices", terms: "Terms" },
       updated: "Last updated",
       version: "Applies to Tind 100 version {version} (build {build}).",
-      releaseStatus: "Version 1.18 is being prepared and has not been released. Premium is not on sale yet either.",
+      releaseVersion: "Applies to Tind 100 version {version}.",
+      releaseStatus: "Tind 100 version 1.18.0 is in closed beta testing on TestFlight. Premium purchases are tested in Apple’s test environment and you won’t be charged.",
       external: "Opens an external website",
       contact: "Contact",
       country: "Norway",
@@ -60,7 +62,8 @@
       allLinks: { privacy: "Confidentialité", choices: "Choix de confidentialité", support: "Assistance", safety: "Sécurité", sources: "Sources de données", openData: "Données ouvertes", notices: "Mentions relatives aux tiers", terms: "Conditions" },
       updated: "Dernière mise à jour",
       version: "S’applique à Tind 100 version {version} (compilation {build}).",
-      releaseStatus: "La version 1.18 est en cours de préparation et n’est pas encore publiée. Premium n’est pas encore en vente non plus.",
+      releaseVersion: "S’applique à la version {version} de Tind 100.",
+      releaseStatus: "La version 1.18.0 de Tind 100 est en bêta fermée sur TestFlight. Les achats Premium sont testés dans l’environnement de test d’Apple, sans frais pour vous.",
       external: "Ouvre un site web externe",
       contact: "Contact",
       country: "Norvège",
@@ -78,7 +81,8 @@
       allLinks: { privacy: "Privacidad", choices: "Opciones de privacidad", support: "Soporte", safety: "Seguridad", sources: "Fuentes de datos", openData: "Datos abiertos", notices: "Avisos de terceros", terms: "Condiciones" },
       updated: "Última actualización",
       version: "Se aplica a Tind 100 versión {version} (compilación {build}).",
-      releaseStatus: "La versión 1.18 está en preparación y aún no se ha publicado. Premium tampoco está a la venta todavía.",
+      releaseVersion: "Se aplica a la versión {version} de Tind 100.",
+      releaseStatus: "La versión 1.18.0 de Tind 100 se está probando en una beta cerrada en TestFlight. Las compras Premium se prueban en el entorno de pruebas de Apple sin que se te cobre.",
       external: "Abre un sitio web externo",
       contact: "Contacto",
       country: "Noruega",
@@ -96,7 +100,8 @@
       allLinks: { privacy: "Datenschutz", choices: "Datenschutzoptionen", support: "Support", safety: "Sicherheit", sources: "Datenquellen", openData: "Offene Daten", notices: "Hinweise zu Drittanbietern", terms: "Bedingungen" },
       updated: "Zuletzt aktualisiert",
       version: "Gilt für Tind 100 Version {version} (Build {build}).",
-      releaseStatus: "Version 1.18 wird vorbereitet und ist noch nicht veröffentlicht. Auch Premium steht noch nicht zum Verkauf.",
+      releaseVersion: "Gilt für Tind 100 Version {version}.",
+      releaseStatus: "Tind 100 Version 1.18.0 wird in einer geschlossenen Beta über TestFlight getestet. Premium-Käufe laufen in Apples Testumgebung. Dir entstehen dabei keine Kosten.",
       external: "Öffnet eine externe Website",
       contact: "Kontakt",
       country: "Norwegen",
@@ -114,7 +119,8 @@
       allLinks: { privacy: "隐私", choices: "隐私选项", support: "支持", safety: "安全", sources: "数据来源", openData: "开放数据", notices: "第三方声明", terms: "条款" },
       updated: "最后更新",
       version: "适用于 Tind 100 {version} 版（构建 {build}）。",
-      releaseStatus: "1.18 版正在准备中，尚未发布。Premium 也尚未开放购买。",
+      releaseVersion: "适用于 Tind 100 {version} 版。",
+      releaseStatus: "Tind 100 1.18.0 版正在通过 TestFlight 进行封闭测试。Premium 购买在 Apple 测试环境中进行，不会产生实际费用。",
       external: "打开外部网站",
       contact: "联系方式",
       country: "挪威",
@@ -3317,9 +3323,10 @@
     appendText(hero, "h1", current.title);
     appendText(hero, "p", current.lead, "lead");
     if (current.dated) {
-      const policyUpdatedISO = current.metaUpdatedISO || config.policyUpdatedISO;
+      const releaseInformationPage = ["privacy", "privacy-choices", "support"].includes(page);
+      const policyUpdatedISO = current.metaUpdatedISO || (releaseInformationPage ? config.testFlightUpdatedISO : config.policyUpdatedISO);
       const date = new Intl.DateTimeFormat(localeMap[lang], { dateStyle: "long" }).format(new Date(`${policyUpdatedISO}T12:00:00Z`));
-      appendText(hero, "p", `${ui.updated}: ${date}. ${current.metaVersion || format(ui.version)}`, "meta-line");
+      appendText(hero, "p", `${ui.updated}: ${date}. ${current.metaVersion || format(releaseInformationPage ? ui.releaseVersion : ui.version)}`, "meta-line");
     }
     appendText(hero, "p", ui.releaseStatus, "meta-line");
     if (current.actions) {
