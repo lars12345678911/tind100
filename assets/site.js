@@ -3324,7 +3324,7 @@
     appendText(hero, "p", current.lead, "lead");
     if (current.dated) {
       const releaseInformationPage = ["privacy", "privacy-choices", "support"].includes(page);
-      const policyUpdatedISO = current.metaUpdatedISO || (releaseInformationPage ? config.testFlightUpdatedISO : config.policyUpdatedISO);
+      const policyUpdatedISO = current.metaUpdatedISO || (releaseInformationPage && config.testFlightUpdatedISO) || config.policyUpdatedISO;
       const date = new Intl.DateTimeFormat(localeMap[lang], { dateStyle: "long" }).format(new Date(`${policyUpdatedISO}T12:00:00Z`));
       appendText(hero, "p", `${ui.updated}: ${date}. ${current.metaVersion || format(releaseInformationPage ? ui.releaseVersion : ui.version)}`, "meta-line");
     }
