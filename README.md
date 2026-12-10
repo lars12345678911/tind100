@@ -59,9 +59,10 @@ Kartverket tiles at zoom 5–16 may enter the bounded, expiring local cache.
 New bulk Kartverket area downloads and whole-Norway downloads are not offered;
 previously saved areas remain manageable.
 
-OSM offline maps are separate, optional regional packages. The user chooses
-one area, sees its size and confirms each download; no map archive is bundled
-with the app or downloaded automatically. The current catalogue contains 200
+OSM offline maps are optional regional packages. In build 50, users can select
+one or more areas on the map, review their total size and confirm once. The app
+downloads the selected areas one at a time. No map archive is bundled with the
+app or downloaded automatically. The current catalogue contains 200
 regions. Packages use source tiles through zoom 14 and can be displayed through
 zoom 16; enlarging them does not add missing detail. Limits are 256 MiB per
 package and 1 GiB in total. Packages can be deleted locally and are excluded
