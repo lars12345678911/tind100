@@ -7,9 +7,9 @@ Simplified Chinese. The privacy pages also document the voluntary, local-first T
 pilot, user-controlled report export and the publisher's raw-report retention
 limit.
 
-Current publication target: Tind 100 version 1.18.0 (build 45), updated
-15 October 2026. This is a local preparation target, not confirmation that
-the website or app has been published.
+The map guidance for Tind 100 version 1.18.0 covers build 51 as of
+18 December 2026. The published catalogue still refers to build 45, whose
+peak data is byte-identical to the catalogue in build 51.
 
 This repository contains a versioned, byte-identical copy of the active build 45
 peak catalogue and a separate, clearly labelled historical build 41 snapshot,
@@ -53,13 +53,13 @@ The publisher identity, monitored contact address and repository URL in
 version, build and update date in that file aligned with every HTML metadata and
 no-JavaScript fallback before publishing.
 
-Current map behavior, checked against the local candidate on 11 October 2026:
-online Kartverket zoom is limited to 17. Only already-viewed, validated
-Kartverket tiles at zoom 5–16 may enter the bounded, expiring local cache.
+Kartverket map behavior from build 51: original tiles are fetched up to zoom 16.
+Higher display zoom enlarges the existing map. Levels 12–16 are online only.
+Only viewed, validated tiles at zoom 5–11 may enter the expiring local cache.
 New bulk Kartverket area downloads and whole-Norway downloads are not offered;
 previously saved areas remain manageable.
 
-OSM offline maps are optional regional packages. In build 50, users can select
+OSM offline maps are optional regional packages. From build 50, users can select
 one or more areas on the map, review their total size and confirm once. The app
 downloads the selected areas one at a time. No map archive is bundled with the
 app or downloaded automatically. The current catalogue contains 200

@@ -7,5 +7,6 @@ window.TIND100_SITE = Object.freeze({
   appBuild: "45",
   minimumIOS: "17",
   policyUpdatedISO: "2026-10-15",
+  mapUpdatedISO: "2026-12-18",
   testFlightUpdatedISO: "2026-11-26"
 });
